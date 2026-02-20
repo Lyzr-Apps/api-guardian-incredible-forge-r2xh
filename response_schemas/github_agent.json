@@ -1,0 +1,93 @@
+{
+  "agent_name": "GitHub Integration Agent",
+  "agent_id": "6998187858f547d139e889a5",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "github_data": {
+            "type": "object",
+            "properties": {
+              "commits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sha": { "type": "string" },
+                    "message": { "type": "string" },
+                    "author": { "type": "string" },
+                    "timestamp": { "type": "string" },
+                    "integration_relevance": { "type": "string" },
+                    "files_changed": { "type": "array", "items": { "type": "string" } }
+                  },
+                  "required": ["sha", "message", "author", "timestamp", "integration_relevance", "files_changed"],
+                  "additionalProperties": false
+                }
+              },
+              "pull_requests": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "title": { "type": "string" },
+                    "status": { "type": "string" },
+                    "author": { "type": "string" },
+                    "created_at": { "type": "string" },
+                    "integration_impact": { "type": "string" }
+                  },
+                  "required": ["id", "title", "status", "author", "created_at", "integration_impact"],
+                  "additionalProperties": false
+                }
+              },
+              "ci_runs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "workflow_name": { "type": "string" },
+                    "status": { "type": "string" },
+                    "conclusion": { "type": "string" },
+                    "timestamp": { "type": "string" },
+                    "error_summary": { "type": "string" }
+                  },
+                  "required": ["workflow_name", "status", "conclusion", "timestamp", "error_summary"],
+                  "additionalProperties": false
+                }
+              },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "title": { "type": "string" },
+                    "status": { "type": "string" },
+                    "labels": { "type": "array", "items": { "type": "string" } },
+                    "created_at": { "type": "string" }
+                  },
+                  "required": ["id", "title", "status", "labels", "created_at"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["commits", "pull_requests", "ci_runs", "issues"],
+            "additionalProperties": false
+          },
+          "summary": { "type": "string" },
+          "total_items_fetched": { "type": "string" },
+          "scan_timestamp": { "type": "string" }
+        },
+        "required": ["github_data", "summary", "total_items_fetched", "scan_timestamp"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

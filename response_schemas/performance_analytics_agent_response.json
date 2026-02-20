@@ -1,0 +1,100 @@
+{
+  "agent_name": "Performance Analytics Agent",
+  "agent_id": "699818a11c7942f1496c58e3",
+  "description": "Processes historical scan results and integration health data to generate performance trend visualizations, bottleneck identification, error frequency patterns, and code quality scoring metrics",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "analytics": {
+      "error_trends": [
+        {
+          "date": "string",
+          "total_errors": "string",
+          "critical": "string",
+          "warning": "string",
+          "info": "string"
+        }
+      ],
+      "bottlenecks": [
+        {
+          "integration_name": "string",
+          "failure_count": "string",
+          "avg_resolution_time": "string",
+          "severity_distribution": "string",
+          "trend": "string"
+        }
+      ],
+      "code_quality_scores": [
+        {
+          "repository": "string",
+          "quality_score": "string",
+          "test_coverage": "string",
+          "integration_stability": "string",
+          "trend": "string"
+        }
+      ],
+      "performance_summary": {
+        "overall_health_score": "string",
+        "total_scans_analyzed": "string",
+        "avg_errors_per_scan": "string",
+        "most_problematic_integration": "string",
+        "improvement_trend": "string",
+        "period": "string"
+      }
+    },
+    "insights": [
+      "string"
+    ],
+    "recommendations": [
+      "string"
+    ],
+    "scan_timestamp": "string"
+  },
+  "example_response": {
+    "analytics": {
+      "error_trends": [
+        {
+          "date": "sample string",
+          "total_errors": "sample string",
+          "critical": "sample string",
+          "warning": "sample string",
+          "info": "sample string"
+        }
+      ],
+      "bottlenecks": [
+        {
+          "integration_name": "sample string",
+          "failure_count": "sample string",
+          "avg_resolution_time": "sample string",
+          "severity_distribution": "sample string",
+          "trend": "sample string"
+        }
+      ],
+      "code_quality_scores": [
+        {
+          "repository": "sample string",
+          "quality_score": "sample string",
+          "test_coverage": "sample string",
+          "integration_stability": "sample string",
+          "trend": "sample string"
+        }
+      ],
+      "performance_summary": {
+        "overall_health_score": "sample string",
+        "total_scans_analyzed": "sample string",
+        "avg_errors_per_scan": "sample string",
+        "most_problematic_integration": "sample string",
+        "improvement_trend": "sample string",
+        "period": "sample string"
+      }
+    },
+    "insights": [
+      "sample string"
+    ],
+    "recommendations": [
+      "sample string"
+    ],
+    "scan_timestamp": "sample string"
+  }
+}

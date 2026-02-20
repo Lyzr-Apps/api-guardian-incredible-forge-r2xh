@@ -1,0 +1,89 @@
+{
+  "agent_name": "Performance Analytics Agent",
+  "agent_id": "699818a11c7942f1496c58e3",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "analytics": {
+            "type": "object",
+            "properties": {
+              "error_trends": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "date": { "type": "string" },
+                    "total_errors": { "type": "string" },
+                    "critical": { "type": "string" },
+                    "warning": { "type": "string" },
+                    "info": { "type": "string" }
+                  },
+                  "required": ["date", "total_errors", "critical", "warning", "info"],
+                  "additionalProperties": false
+                }
+              },
+              "bottlenecks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "integration_name": { "type": "string" },
+                    "failure_count": { "type": "string" },
+                    "avg_resolution_time": { "type": "string" },
+                    "severity_distribution": { "type": "string" },
+                    "trend": { "type": "string" }
+                  },
+                  "required": ["integration_name", "failure_count", "avg_resolution_time", "severity_distribution", "trend"],
+                  "additionalProperties": false
+                }
+              },
+              "code_quality_scores": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "repository": { "type": "string" },
+                    "quality_score": { "type": "string" },
+                    "test_coverage": { "type": "string" },
+                    "integration_stability": { "type": "string" },
+                    "trend": { "type": "string" }
+                  },
+                  "required": ["repository", "quality_score", "test_coverage", "integration_stability", "trend"],
+                  "additionalProperties": false
+                }
+              },
+              "performance_summary": {
+                "type": "object",
+                "properties": {
+                  "overall_health_score": { "type": "string" },
+                  "total_scans_analyzed": { "type": "string" },
+                  "avg_errors_per_scan": { "type": "string" },
+                  "most_problematic_integration": { "type": "string" },
+                  "improvement_trend": { "type": "string" },
+                  "period": { "type": "string" }
+                },
+                "required": ["overall_health_score", "total_scans_analyzed", "avg_errors_per_scan", "most_problematic_integration", "improvement_trend", "period"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["error_trends", "bottlenecks", "code_quality_scores", "performance_summary"],
+            "additionalProperties": false
+          },
+          "insights": { "type": "array", "items": { "type": "string" } },
+          "recommendations": { "type": "array", "items": { "type": "string" } },
+          "scan_timestamp": { "type": "string" }
+        },
+        "required": ["analytics", "insights", "recommendations", "scan_timestamp"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

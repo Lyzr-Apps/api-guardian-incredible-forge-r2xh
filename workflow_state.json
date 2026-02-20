@@ -1,0 +1,24 @@
+{
+  "agents": {
+    "github_agent": {
+      "id": "6998187858f547d139e889a5",
+      "name": "GitHub Integration Agent"
+    },
+    "notion_agent": {
+      "id": "699818791435c0192434f48d",
+      "name": "Notion Data Agent"
+    },
+    "error_agent": {
+      "id": "699818791435c0192434f48f",
+      "name": "Error Analysis Agent"
+    },
+    "manager_agent": {
+      "id": "699818a158f547d139e889ab",
+      "name": "Integration Monitor Coordinator"
+    },
+    "analytics_agent": {
+      "id": "699818a11c7942f1496c58e3",
+      "name": "Performance Analytics Agent"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "agent_name": "Notion Data Agent",
+  "agent_id": "699818791435c0192434f48d",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "notion_data": {
+            "type": "object",
+            "properties": {
+              "api_docs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "page_id": { "type": "string" },
+                    "title": { "type": "string" },
+                    "last_edited": { "type": "string" },
+                    "content_summary": { "type": "string" },
+                    "integration_relevance": { "type": "string" }
+                  },
+                  "required": ["page_id", "title", "last_edited", "content_summary", "integration_relevance"],
+                  "additionalProperties": false
+                }
+              },
+              "integration_specs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "spec_id": { "type": "string" },
+                    "name": { "type": "string" },
+                    "version": { "type": "string" },
+                    "status": { "type": "string" },
+                    "last_updated": { "type": "string" },
+                    "description": { "type": "string" }
+                  },
+                  "required": ["spec_id", "name", "version", "status", "last_updated", "description"],
+                  "additionalProperties": false
+                }
+              },
+              "changelogs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "entry_id": { "type": "string" },
+                    "date": { "type": "string" },
+                    "change_type": { "type": "string" },
+                    "description": { "type": "string" },
+                    "affected_integrations": { "type": "array", "items": { "type": "string" } }
+                  },
+                  "required": ["entry_id", "date", "change_type", "description", "affected_integrations"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["api_docs", "integration_specs", "changelogs"],
+            "additionalProperties": false
+          },
+          "summary": { "type": "string" },
+          "total_items_fetched": { "type": "string" },
+          "scan_timestamp": { "type": "string" }
+        },
+        "required": ["notion_data", "summary", "total_items_fetched", "scan_timestamp"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

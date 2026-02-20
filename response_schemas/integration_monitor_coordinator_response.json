@@ -1,0 +1,104 @@
+{
+  "agent_name": "Integration Monitor Coordinator",
+  "agent_id": "699818a158f547d139e889ab",
+  "description": "Coordinates sub-agents to fetch GitHub and Notion data, orchestrates error detection, aggregates results into unified error reports with root cause analysis, impact assessment, suggested fixes, and auto-generated documentation",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "scan_report": {
+      "scan_id": "string",
+      "timestamp": "string",
+      "status": "string",
+      "health_score": "string",
+      "total_integrations_monitored": "string",
+      "github_summary": "string",
+      "notion_summary": "string",
+      "errors": [
+        {
+          "error_id": "string",
+          "title": "string",
+          "severity": "string",
+          "category": "string",
+          "affected_integration": "string",
+          "root_cause": "string",
+          "impact_assessment": "string",
+          "suggested_fix": {
+            "description": "string",
+            "steps": [
+              "string"
+            ],
+            "code_snippet": "string"
+          },
+          "documentation_context": "string",
+          "timestamp": "string"
+        }
+      ],
+      "documentation": {
+        "developer_view": "string",
+        "manager_view": "string",
+        "mixed_view": "string"
+      },
+      "error_summary": {
+        "total_errors": "string",
+        "critical_count": "string",
+        "warning_count": "string",
+        "info_count": "string"
+      }
+    },
+    "chat_response": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "scan_report": {
+      "scan_id": "sample string",
+      "timestamp": "sample string",
+      "status": "sample string",
+      "health_score": "sample string",
+      "total_integrations_monitored": "sample string",
+      "github_summary": "sample string",
+      "notion_summary": "sample string",
+      "errors": [
+        {
+          "error_id": "sample string",
+          "title": "sample string",
+          "severity": "sample string",
+          "category": "sample string",
+          "affected_integration": "sample string",
+          "root_cause": "sample string",
+          "impact_assessment": "sample string",
+          "suggested_fix": {
+            "description": "sample string",
+            "steps": [
+              "sample string"
+            ],
+            "code_snippet": "sample string"
+          },
+          "documentation_context": "sample string",
+          "timestamp": "sample string"
+        }
+      ],
+      "documentation": {
+        "developer_view": "sample string",
+        "manager_view": "sample string",
+        "mixed_view": "sample string"
+      },
+      "error_summary": {
+        "total_errors": "sample string",
+        "critical_count": "sample string",
+        "warning_count": "sample string",
+        "info_count": "sample string"
+      }
+    },
+    "chat_response": "sample string",
+    "message": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}
